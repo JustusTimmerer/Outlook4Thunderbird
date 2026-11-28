@@ -1,0 +1,107 @@
+{
+  "extensionName": { "message": "Outlook Classic Style" },
+  "extensionDescription": { "message": "An Outlook Classic-inspired inbox with compact date groups, message excerpts, sender checks and a full header viewer." },
+  "pageLanguage": { "message": "en" },
+  "outlookFont": { "message": "Outlook (Segoe UI / Selawik)" },
+  "notoFont": { "message": "Noto Sans" },
+  "mailFont": { "message": "Mail interface font" },
+  "herosFont": { "message": "TeX Gyre Heros (Helvetica style)" },
+  "senderDetails": {
+    "message": "Sender details"
+  },
+  "openHeader": {
+    "message": "Open full message header"
+  },
+  "loading": {
+    "message": "Loading message headers…"
+  },
+  "unavailable": {
+    "message": "The message headers could not be read."
+  },
+  "headerTitle": {
+    "message": "Full message header"
+  },
+  "route": {
+    "message": "Delivery route (Received, newest first)"
+  },
+  "auth": {
+    "message": "Authentication results recorded in the header"
+  },
+  "dmarcFailure": {
+    "message": "Authentication-Results reports a failed DMARC check. The source of this report is unverified."
+  },
+  "headerNote": {
+    "message": "These are claims recorded in the message. They can be forged. A different address can also be legitimate, for example on a mailing list."
+  },
+  "mismatch": {
+    "message": "Sender details differ ($FIELDS$) · $REASON$",
+    "placeholders": { "fields": { "content": "$1" }, "reason": { "content": "$2" } }
+  },
+  "noFrom": {
+    "message": "From contains no readable mailbox."
+  },
+  "multipleFrom": {
+    "message": "The message contains multiple From fields."
+  },
+  "multipleReply": { "message": "The message contains multiple Reply-To fields. The reply destination is ambiguous." },
+  "invalidSender": { "message": "Expected one Sender mailbox. Sender identifies who sent a message on behalf of its authors." },
+  "unreadableEntry": {
+    "message": "$FIELD$ contains an entry without a readable mailbox.",
+    "placeholders": { "field": { "content": "$1" } }
+  },
+  "nameDiff": {
+    "message": "The display name contains $ARG1$. The address in $FIELD$ is $ARG2$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "field": { "content": "$3" }
+    }
+  },
+  "senderDiff": {
+    "message": "$ARG1$ lists $ARG2$. From lists $ARG3$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "replyDiff": {
+    "message": "Replies go to $ARG1$, outside the domains listed in From ($ARG2$).",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "returnDiff": {
+    "message": "The Return-Path domain ($ARG1$) does not match the From domain ($ARG2$) or share its registered domain.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "controlNote": {
+    "message": "Invisible direction or control characters are shown as [U+…]."
+  },
+  "byteNote": { "message": "This header contains invalid UTF-8. Non-ASCII bytes are shown as [0x…]." },
+  "noReply": {
+    "message": "Reply-To is present but contains no readable mailbox."
+  }
+}

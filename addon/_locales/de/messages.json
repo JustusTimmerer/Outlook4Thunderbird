@@ -1,0 +1,107 @@
+{
+  "extensionName": { "message": "Outlook Classic Style" },
+  "extensionDescription": { "message": "Ein Posteingang im Stil von Outlook Classic mit kompakten Datumsgruppen, Textvorschau, Absenderprüfung und vollständigen Nachrichtenköpfen." },
+  "pageLanguage": { "message": "de" },
+  "outlookFont": { "message": "Outlook (Segoe UI / Selawik)" },
+  "notoFont": { "message": "Noto Sans" },
+  "mailFont": { "message": "Schriftart der E-Mail-Ansicht" },
+  "herosFont": { "message": "TeX Gyre Heros (Helvetica-Stil)" },
+  "senderDetails": {
+    "message": "Absenderdetails"
+  },
+  "openHeader": {
+    "message": "Vollständigen Nachrichtenkopf öffnen"
+  },
+  "loading": {
+    "message": "Nachrichtenkopf wird geladen…"
+  },
+  "unavailable": {
+    "message": "Der Nachrichtenkopf konnte nicht gelesen werden."
+  },
+  "headerTitle": {
+    "message": "Vollständiger Nachrichtenkopf"
+  },
+  "route": {
+    "message": "Zustellweg (Received, neuester Eintrag zuerst)"
+  },
+  "auth": {
+    "message": "Im Nachrichtenkopf angegebene Prüfergebnisse"
+  },
+  "dmarcFailure": {
+    "message": "Authentication-Results meldet eine fehlgeschlagene DMARC-Prüfung. Die Herkunft dieses Berichts ist ungeprüft."
+  },
+  "headerNote": {
+    "message": "Diese Angaben stammen aus dem Nachrichtenkopf und können gefälscht sein. Abweichende Adressen sind etwa bei Mailinglisten auch üblich."
+  },
+  "mismatch": {
+    "message": "Absenderangaben weichen ab ($FIELDS$) · $REASON$",
+    "placeholders": { "fields": { "content": "$1" }, "reason": { "content": "$2" } }
+  },
+  "noFrom": {
+    "message": "From enthält keine lesbare E-Mail-Adresse."
+  },
+  "multipleFrom": {
+    "message": "Die Nachricht enthält mehrere From-Felder."
+  },
+  "multipleReply": { "message": "Die Nachricht enthält mehrere Reply-To-Felder. Das Antwortziel ist mehrdeutig." },
+  "invalidSender": { "message": "Es wird genau eine Adresse in Sender erwartet. Dieses Feld nennt den Absender, der die Nachricht im Namen der Verfasser verschickt hat." },
+  "unreadableEntry": {
+    "message": "$FIELD$ enthält einen Eintrag ohne lesbare E-Mail-Adresse.",
+    "placeholders": { "field": { "content": "$1" } }
+  },
+  "nameDiff": {
+    "message": "Im Anzeigenamen steht $ARG1$. In $FIELD$ lautet die Adresse $ARG2$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "field": { "content": "$3" }
+    }
+  },
+  "senderDiff": {
+    "message": "$ARG1$ nennt $ARG2$. In From steht $ARG3$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "replyDiff": {
+    "message": "Antworten gehen an $ARG1$ und damit an eine andere Domain. In From steht $ARG2$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "returnDiff": {
+    "message": "Return-Path ($ARG1$) und From ($ARG2$) gehören zu unterschiedlichen oder nicht zuordenbaren Domains.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "controlNote": {
+    "message": "Unsichtbare Richtungs- oder Steuerzeichen sind als [U+…] dargestellt."
+  },
+  "byteNote": { "message": "Dieser Nachrichtenkopf enthält ungültiges UTF-8. Nicht-ASCII-Bytes sind als [0x…] dargestellt." },
+  "noReply": {
+    "message": "Reply-To ist gesetzt, enthält aber keine lesbare E-Mail-Adresse."
+  }
+}

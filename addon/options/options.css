@@ -1,0 +1,8 @@
+@import url("../skin/fonts/ui.css");
+
+:root { color-scheme: light dark; font: 1rem/1.5 var(--classic-ui-font); }
+body { margin: 0; background: Canvas; color: CanvasText; }
+main { max-inline-size: 34rem; margin: 2.5rem auto; padding-inline: 1.5rem; }
+h1 { margin: 0 0 1.25rem; font-size: 1.35rem; font-weight: 600; }
+label { display: block; margin-block-end: 0.3rem; }
+select { font: inherit; padding: 0.25rem 0.5rem; }

@@ -1,0 +1,133 @@
+{
+  "decodedMimeHeaders": {
+    "=?UTF-8?Q?M=C3=BCller=2C_Jo?= <jo@example.org>": "\"Müller, Jo\" <jo@example.org>",
+    "=?UTF-8?Q?billing=40example=2Eorg?= <other@example.org>": "\"billing@example.org\" <other@example.org>"
+  },
+  "parsedMailboxes": {
+    "\"team@bücher.example.org\" <team@xn--bcher-kva.example.org>": [{"name": "team@bücher.example.org", "email": "team@xn--bcher-kva.example.org"}],
+    "\"billing@example.org\" <other@example.org>": [{"name": "billing@example.org", "email": "other@example.org"}],
+    "\"help@example.org\" <help@example.net>": [{"name": "help@example.org", "email": "help@example.net"}],
+    "\"Keller, Jo\" <jo@example.org>": [{"name": "Keller, Jo", "email": "jo@example.org"}],
+    "\"Müller, Jo\" <jo@example.org>": [{"name": "Müller, Jo", "email": "jo@example.org"}],
+    "فريق الدعم <help@example.org>": [{"name": "فريق الدعم", "email": "help@example.org"}],
+    "office@example.org, Local Desk": [{"email": "office@example.org"}, {"name": "Local Desk"}],
+    "<>": []
+  },
+  "cases": [
+    {
+      "name": "GitLab notification uses three different mailboxes under one registered domain",
+      "headers": { "from": ["gitlab@mg.gitlab.com"], "reply-to": ["noreply@gitlab.com"], "return-path": ["bounces+job-23@mail.gitlab.com"] },
+      "fields": []
+    },
+    {
+      "name": "Firefox forwarding preserves a reported DMARC pass despite an SPF failure",
+      "headers": { "from": ["accounts@firefox.com"], "return-path": ["bounce@mail.firefox.com"], "received": ["by relay.example.net"], "authentication-results": ["mx.example.org; spf=fail; dkim=pass header.d=firefox.com; dmarc=pass header.from=firefox.com"] },
+      "fields": []
+    },
+    {
+      "name": "internationalized and ASCII spellings identify the same From and Sender mailbox",
+      "headers": { "from": ["\"team@bücher.example.org\" <team@xn--bcher-kva.example.org>"], "sender": ["team@bücher.example.org"] },
+      "fields": [], "textIncludes": ["team@bücher.example.org", "team@xn--bcher-kva.example.org"]
+    },
+    {
+      "name": "a quoted comma, an Arabic display name and a null bounce address are legitimate",
+      "headers": { "from": ["\"Keller, Jo\" <jo@example.org>"], "reply-to": ["فريق الدعم <help@example.org>"], "return-path": ["<>"] },
+      "fields": [], "textIncludes": ["Keller, Jo", "فريق الدعم", "Return-Path: <>"]
+    },
+    {
+      "name": "different authors can share one reply destination and choose one author as Sender",
+      "headers": { "from": ["jo@example.org, lee@example.net"], "sender": ["lee@example.net"], "reply-to": ["project+42@team.example.org"], "return-path": ["bounce@notify.example.net"] },
+      "fields": []
+    },
+    {
+      "name": "a shared provider suffix does not align two independent tenants",
+      "headers": { "from": ["updates@one.github.io"], "reply-to": ["project@one.github.io"], "return-path": ["bounce@two.github.io"] },
+      "fields": ["Return-Path"]
+    },
+    {
+      "name": "an embedded sender domain and a Unicode lookalike are both outside routes",
+      "headers": { "from": ["service@example.org"], "reply-to": ["service@example.org.example.net"], "return-path": ["service@exаmple.org"] },
+      "fields": ["Reply-To", "Return-Path"]
+    },
+    {
+      "name": "a From display name claiming another mailbox is visible even on the same domain",
+      "headers": { "from": ["\"billing@example.org\" <other@example.org>"], "reply-to": ["help@example.org"], "authentication-results": ["mx.example.org; dmarc=pass header.from=example.org"] },
+      "fields": ["From"], "reasonIncludes": ["billing@example.org", "other@example.org"]
+    },
+    {
+      "name": "a misleading Reply-To display name still warns when the actual reply domain aligns",
+      "headers": { "from": ["notices@mg.example.org"], "reply-to": ["\"billing@example.org\" <other@example.org>"], "authentication-results": ["mx.example.org; dmarc=pass header.from=mg.example.org"] },
+      "fields": ["Reply-To"], "reasonIncludes": ["billing@example.org", "other@example.org"]
+    },
+    {
+      "name": "a matching explicit Reply-To display address can use the Unicode domain spelling",
+      "headers": { "from": ["notices@example.org"], "reply-to": ["\"team@bücher.example.org\" <team@xn--bcher-kva.example.org>"] },
+      "fields": []
+    },
+    {
+      "name": "a claimed reply identity and an outside reply destination are independent findings",
+      "headers": { "from": ["service@example.org"], "reply-to": ["\"help@example.org\" <help@example.net>"] },
+      "fields": ["Reply-To", "Reply-To"], "reasonIncludes": ["help@example.org", "help@example.net"]
+    },
+    {
+      "name": "a valid reply mailbox cannot hide an unreadable entry in the same field",
+      "headers": { "from": ["office@example.org"], "reply-to": ["office@example.org, Local Desk"] },
+      "fields": ["Reply-To"]
+    },
+    {
+      "name": "a valid author cannot hide an unreadable second identity",
+      "headers": { "from": ["office@example.org, Local Desk"], "sender": ["office@example.org"] },
+      "fields": ["From"]
+    },
+    {
+      "name": "a Sender field must contain exactly one readable mailbox",
+      "headers": { "from": ["office@example.org"], "sender": ["office@example.org, Local Desk"] },
+      "fields": ["Sender"]
+    },
+    {
+      "name": "two From fields remain ambiguous even beside an asserted pass",
+      "headers": { "from": ["a@example.org", "b@example.net"], "authentication-results": ["upstream.example; dmarc=pass"] },
+      "fields": ["From"]
+    },
+    {
+      "name": "ARC history alone cannot authenticate or fail the current delivery",
+      "headers": { "from": ["office@example.org"], "arc-authentication-results": ["i=1; list.example; dmarc=fail"], "authentication-results": ["mx.example.org; dkim=fail; dmarc=none"] },
+      "fields": []
+    },
+    {
+      "name": "matching routes cannot suppress a reported DMARC failure",
+      "headers": { "from": ["alerts@example.org"], "reply-to": ["help@mail.example.org"], "return-path": ["bounce@notify.example.org"], "authentication-results": ["mx.example; DMARC/1=FAIL header.from=example.org", "another.example; dmarc=pass"] },
+      "fields": [], "reportedFailure": true
+    },
+    {
+      "name": "an encoded folded display name with a comma remains one author",
+      "headers": { "from": ["=?UTF-8?Q?M=C3=BCller=2C_Jo?=\r\n <jo@example.org>"], "reply-to": ["service@desk.example.org"] },
+      "fields": [], "textIncludes": ["Müller, Jo"]
+    },
+    {
+      "name": "an encoded Reply-To display name can claim a different mailbox",
+      "headers": { "from": ["service@example.org"], "reply-to": ["=?UTF-8?Q?billing=40example=2Eorg?= <other@example.org>"] },
+      "fields": ["Reply-To"], "reasonIncludes": ["billing@example.org", "other@example.org"]
+    },
+    {
+      "name": "encoded text in a trace field cannot turn into a DMARC result",
+      "headers": { "from": ["office@example.org"], "authentication-results": ["mx.example; =?UTF-8?Q?dmarc=3Dfail?="] },
+      "fields": [], "textIncludes": ["=?UTF-8?Q?dmarc=3Dfail?="]
+    },
+    {
+      "name": "same-organization delegated senders and resenders stay visible without a warning",
+      "headers": { "from": ["notices@mg.gitlab.com"], "sender": ["mailer@gitlab.com"], "resent-from": ["team@work.gitlab.com"], "resent-sender": ["agent@relay.gitlab.com"] },
+      "fields": [], "textIncludes": ["Sender: mailer@gitlab.com", "Resent-From: team@work.gitlab.com", "Resent-Sender: agent@relay.gitlab.com"]
+    },
+    {
+      "name": "an outside sending agent and resender remain visible beside a reported pass",
+      "headers": { "from": ["notices@example.org"], "sender": ["agent@example.org.example.net"], "resent-from": ["desk@example.org"], "resent-sender": ["agent@elsewhere.example.net"], "authentication-results": ["mx.example; dmarc=pass header.from=example.org"] },
+      "fields": ["Sender", "Resent-Sender"], "reasonIncludes": ["agent@example.org.example.net", "agent@elsewhere.example.net"]
+    },
+    {
+      "name": "a delegated Sender displaying another mailbox warns even within one domain",
+      "headers": { "from": ["office@example.org"], "sender": ["\"billing@example.org\" <other@example.org>"] },
+      "fields": ["Sender"], "reasonIncludes": ["billing@example.org", "other@example.org"]
+    }
+  ]
+}

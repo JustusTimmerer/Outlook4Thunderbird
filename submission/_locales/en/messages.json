@@ -1,0 +1,13 @@
+{
+  "extensionName": { "message": "Charcoal Mail" },
+  "extensionDescription": { "message": "A charcoal Thunderbird palette with sender and reply-address checks, delivery routes and a full message header viewer." },
+  "mailFont": { "message": "Full header viewer font" },
+  "outlookFont": { "message": "Segoe UI / Selawik" },
+  "checkSender": { "message": "Check sender" },
+  "checkUnavailable": { "message": "Sender check unavailable" },
+  "layoutNote": { "message": "Use a vertical reading pane and put Favorite Folders above All Folders in open mail tabs. Thunderbird keeps these settings, which you can change in its View menu." },
+  "applyLayout": { "message": "Apply classic mail layout" },
+  "layoutSaved": { "message": "The layout has been applied." },
+  "layoutFailed": { "message": "The layout could not be applied to every mail tab. You can try again." },
+  "noMailTabs": { "message": "Open a mail tab to apply the layout." }
+}

@@ -1,0 +1,286 @@
+@import url("fonts/ui.css");
+
+:root {
+  color-scheme: dark;
+  --classic-tree: #141414;
+  --classic-paper: #262626;
+  --classic-text: #f3f3f1;
+  --classic-muted: #c0c0bd;
+  --classic-blue: #68bcf6;
+  --classic-rule: #4d4d4d;
+  --tree-view-bg: var(--classic-paper);
+  --tree-view-color: var(--classic-text);
+  --sidebar-background: var(--classic-tree);
+  --sidebar-color: var(--classic-text);
+  --sidebar-border: #414141;
+  --layout-background-0: #1c1c1c;
+  --layout-background-1: #262626;
+  --layout-background-2: #303030;
+  --layout-background-3: #414141;
+  --layout-color-0: #f6f6f5;
+  --layout-color-1: #e0e0df;
+  --layout-color-2: #c0c0bd;
+  --layout-border-1: #4c4c4c;
+  --new-folder-color: var(--classic-text);
+  --unread-color: var(--classic-blue);
+  --thread-pane-header-padding: 2px;
+  font-family: var(--classic-ui-font);
+}
+
+body#paneLayout {
+  --folderPaneSplitter-width: clamp(160px, 13vw, 246px);
+  --messagePaneSplitter-width: 63%;
+  background: var(--classic-paper);
+  color: var(--classic-text);
+}
+
+#folderPane { position: relative; background: var(--classic-tree); }
+/* The reading-pane splitter can lock an inline width on the folder pane.
+   Let its grid column follow that width. With no lock, size containment
+   uses the normal (and draggable) folder-splitter width as its intrinsic size. */
+body#paneLayout.layout-vertical:not(.account-central) {
+  grid-template-columns: minmax(auto, max-content) min-content minmax(auto, 1fr) min-content minmax(auto, var(--messagePaneSplitter-width));
+  & > #folderPane { contain-intrinsic-inline-size: var(--folderPaneSplitter-width); }
+}
+#folderPaneHeaderBar {
+  padding: 0 3px;
+  min-block-size: 27px;
+  border: 0;
+  background: var(--classic-tree);
+}
+#folderPaneWriteMessage, #folderPaneGetMessages { display: none; }
+#folderPane:has(#folderTree > li:first-child > .mode-container:not([hidden])) #folderPaneHeaderBar:not([hidden]) {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+}
+#folderPaneHeaderBar:not([hidden]) + #folderTree > li:first-child > .mode-container {
+  padding-inline-end: 30px;
+}
+#folderTree {
+  --list-container-background-hover: #282828;
+  --list-container-border-hover: transparent;
+  --list-container-background-selected: #393939;
+  --list-container-background-selected-current: #414141;
+  --list-container-background-selected-focused: #414141;
+  --list-container-background-selected-current-focused: #444;
+  --list-container-border-selected: transparent;
+  --list-container-border-selected-current: transparent;
+  --list-container-border-selected-focused: #62798a;
+  --list-container-border-selected-current-focused: #7796aa;
+  padding: 0 4px 8px;
+  scrollbar-color: #505050 var(--classic-tree);
+}
+#folderTree ul { --indent: calc(13px * var(--depth)); }
+#folderTree li > .container {
+  box-sizing: border-box;
+  height: max(23px, 1.55rem);
+  margin-inline: 0;
+  border-radius: 0;
+}
+#folderTree .container > .twisty { inline-size: 16px; }
+#folderTree .container > .icon { inline-size: 16px; block-size: 16px; flex-shrink: 0; }
+#folderTree li:not([data-folder-type], [data-server-type], [data-tag-key]) > .container > .icon { content: url("icons/folder.svg"); }
+#folderTree li[data-folder-type="inbox"] > .container > .icon { content: url("icons/inbox.svg"); }
+#folderTree li[data-folder-type="sent"] > .container > .icon { content: url("icons/sent.svg"); }
+#folderTree li[data-folder-type="drafts"] > .container > .icon { content: url("icons/drafts.svg"); }
+#folderTree li[data-folder-type="trash"] > .container > .icon { content: url("icons/trash.svg"); }
+#folderTree .container > .name { min-width: 0; margin-inline: 6px 4px; font-size: 0.89rem; }
+#folderTree .container > .new-icon { display: none; }
+#folderTree .unread > .container > .name { font-weight: 600; }
+#folderTree li[data-server-type] > .container { margin-block-start: 4px; }
+#folderTree li[data-server-type] > .container > .name { font-size: 0.99rem; }
+#folderTree li > .container > .unread-count {
+  padding: 0;
+  margin-inline: 4px 9px;
+  border: none;
+  border-radius: 0;
+  background: transparent !important;
+  color: var(--classic-blue) !important;
+  text-align: end;
+  font-size: 0.87rem;
+  font-weight: 650;
+}
+#folderTree > li > .mode-container > .mode-name {
+  padding: 6px 8px;
+  font-size: 0.91rem;
+  font-weight: 600;
+  color: #d9d9d6;
+}
+#folderTree > li > .mode-container > .mode-button {
+  min-block-size: 24px;
+  block-size: 24px;
+  margin: 0;
+  padding: 2px;
+  opacity: 0;
+}
+#folderTree > li > .mode-container:is(:hover, :focus-within) > .mode-button { opacity: 1; }
+#folderTree > li:not(:first-child) { margin-block-start: 9px; }
+#threadPane, #messagePane, #threadPane > #threadTree { background-color: var(--classic-paper); }
+#threadPaneHeaderBar {
+  min-block-size: 30px;
+  padding: 2px 9px;
+  background: #292929;
+  border-block-end: 1px solid var(--classic-rule);
+  color: var(--classic-text);
+}
+#threadPaneFolderName { font-size: 1rem; }
+#threadPaneFolderCount { color: var(--classic-muted); font-size: 0.88rem; }
+
+#threadPane #threadTree[rows="thread-card"] {
+  padding-block: 0;
+  scrollbar-color: #606060 #202020;
+  --tree-pane-background: var(--classic-paper);
+  --thread-pane-container-gap: 0;
+  --thread-card-content-gap: 0;
+  --tree-card-inline: 0px;
+}
+#threadPane #threadTree[rows="thread-card"] .card-layout > td {
+  padding: 0 !important;
+  color: var(--classic-text);
+}
+#threadPane #threadTree[rows="thread-card"] .card-layout > td > .card-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-block-end: 1px solid var(--classic-rule);
+  border-radius: 0;
+  background: var(--classic-paper);
+  transition: none;
+}
+#threadPane #threadTree[rows="thread-card"] .card-layout:hover > td > .card-container { background: #323232; }
+#threadPane #threadTree[rows="thread-card"] .card-layout.selected > td > .card-container { background: #434343; }
+#threadPane #threadTree:focus-within .card-layout.current > td > .card-container {
+  outline: 1px dotted #c2cbd1;
+  outline-offset: -2px;
+}
+#threadPane #threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] .card-container {
+  box-shadow: inset 3px 0 #58b8fe;
+  &:dir(rtl) { box-shadow: inset -3px 0 #58b8fe; }
+  @media (forced-colors: active) { border-inline-start: 3px solid CanvasText; }
+}
+#threadPane #threadTree[rows="thread-card"] .card-layout .card-container > .read-status-column { display: none; }
+#threadPane #threadTree[rows="thread-card"] .card-layout .card-container > .thread-card-column:last-child {
+  flex: 0 1 auto;
+  min-width: 0;
+  gap: 0;
+  padding-block: 1px;
+  padding-inline: 17px 11px;
+}
+#threadPane #threadTree .card-layout[data-properties~="thread-children"]:not([data-properties~="dummy"]) td::before,
+#threadPane #threadTree .card-layout[data-properties~="thread-children"]:not([data-properties~="dummy"]) td::after { display: none; }
+#threadPane #threadTree:not([data-show-grouped-by-sort="true"]) .card-layout[data-properties~="thread-children"] .card-container > .thread-card-column:last-child {
+  padding-inline-start: 30px;
+}
+#threadPane #threadTree[rows="thread-card"] .card-layout .thread-card-row {
+  align-items: center;
+  gap: 5px;
+  line-height: 1.25;
+}
+#threadPane #threadTree[rows="thread-card"] .card-layout .card-container .sender {
+  padding-inline-start: 0;
+  font-size: max(15px, 1.02rem);
+  font-weight: 450;
+  color: var(--classic-text);
+}
+#threadPane #threadTree[rows="thread-card"] .card-layout .card-container .date {
+  font-size: 0.83rem;
+  color: var(--classic-muted);
+  font-variant-numeric: tabular-nums;
+  opacity: 1;
+}
+#threadPane #threadTree[rows="thread-card"] .card-layout:not([data-properties~="dummy"]) .thread-card-dynamic-row {
+  grid-template: "button subject info" auto / auto minmax(0, 1fr) auto;
+  gap: 4px;
+  line-height: 1.28;
+  align-items: center;
+}
+#threadPane #threadTree[rows="thread-card"] .card-layout .thread-card-subject-container {
+  padding: 0;
+  min-width: 0;
+}
+#threadPane #threadTree[rows="thread-card"] .card-layout:not(.children) .thread-card-dynamic-row {
+  grid-template-columns: 0 minmax(0, 1fr) auto;
+  column-gap: 0;
+}
+#threadPane #threadTree[rows="thread-card"] .card-layout .card-container .subject {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 450;
+  color: var(--classic-text);
+}
+#threadPane #threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] .card-container :is(.subject,.date) {
+  color: var(--classic-blue);
+  font-weight: 650;
+}
+#threadPane #threadTree .classic-excerpt {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--classic-muted);
+  font-size: 0.86rem;
+  font-weight: 400;
+  line-height: 1.33;
+  min-block-size: 1.33em;
+  unicode-bidi: plaintext;
+}
+#threadPane #threadTree.cards-row-compact .classic-excerpt { display: none; }
+#threadPane #threadTree[rows="thread-card"] .card-layout .card-container[data-classic-day] {
+  justify-content: space-between;
+}
+#threadPane #threadTree .card-container[data-classic-day]::before {
+  content: attr(data-classic-day);
+  display: block;
+  flex: none;
+  padding-inline: 10px;
+  background: #373737;
+  color: #e4e4e2;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+#threadPane #threadTree[rows="thread-card"] .card-layout[data-properties~="dummy"] > td > .card-container {
+  background: #373737;
+}
+#threadPane #threadTree[rows="thread-card"] .card-layout[data-properties~="dummy"] .thread-card-dynamic-row {
+  grid-template: "button subject sort" auto / auto 1fr auto;
+  gap: 6px;
+  align-items: center;
+}
+#threadPane #threadTree .card-layout[data-properties~="dummy"] .classic-excerpt { display: none; }
+#threadPane #threadTree .card-layout[data-properties~="dummy"] .sort-header-details { font-size: 0.83rem; }
+
+#threadTree[data-classic-date-groups] tr.card-layout[data-properties~="dummy"] {
+  /* Thunderbird puts its fixed message-card height in an inline style. */
+  height: var(--classic-date-height) !important;
+}
+#threadPane #threadTree[data-classic-date-groups] .card-layout[data-properties~="dummy"] {
+  & .card-container > .thread-card-column:last-child { padding-block: 0; padding-inline: 5px 8px; }
+  & .thread-card-dynamic-row {
+    grid-template-columns: auto minmax(max-content, 1fr) minmax(0, auto);
+    gap: 4px;
+    line-height: 1.1;
+  }
+  & .card-container .subject, & .sort-header-details {
+    font-size: max(11px, 0.74rem);
+    line-height: 1.1;
+  }
+  & .card-container .subject { font-weight: 650; }
+  & .sort-header-details {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+#threadPane #threadTree .card-layout:not(:hover, :focus-within) .tree-button-more,
+#threadPane #threadTree .card-layout:not(:hover, :focus-within, [data-properties~="flagged"]) .button-star {
+  opacity: 0;
+}
+#threadPane #threadTree .card-layout .tree-button-more:focus-visible,
+#threadPane #threadTree .card-layout .button-star:focus-visible { opacity: 1; }

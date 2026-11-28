@@ -1,0 +1,56 @@
+:root {
+  --classic-ui-font: "Classic Mail Heros", sans-serif;
+  --classic-outlook-font: "Segoe UI", "Classic Mail Selawik", sans-serif;
+  --classic-noto-font: "Noto Sans", "Classic Mail Noto Sans", sans-serif;
+}
+:root[data-classic-font="outlook"] { --classic-ui-font: var(--classic-outlook-font); }
+:root[data-classic-font="noto"] { --classic-ui-font: var(--classic-noto-font); }
+
+@font-face {
+  font-family: "Classic Mail Heros";
+  src: url("heros/texgyreheros-regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Classic Mail Heros";
+  src: url("heros/texgyreheros-bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Classic Mail Heros";
+  src: url("heros/texgyreheros-italic.otf") format("opentype");
+  font-style: italic;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Classic Mail Heros";
+  src: url("heros/texgyreheros-bolditalic.otf") format("opentype");
+  font-style: italic;
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Classic Mail Noto Sans";
+  src: url("noto-sans.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+}
+@font-face {
+  font-family: "Classic Mail Selawik";
+  src: url("selawk.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Classic Mail Selawik";
+  src: url("selawksb.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Classic Mail Selawik";
+  src: url("selawkb.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}

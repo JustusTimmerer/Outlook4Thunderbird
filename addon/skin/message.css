@@ -1,0 +1,42 @@
+@import url("fonts/ui.css");
+
+/* Match the reading surface for Thunderbird's plain-text MIME wrappers. */
+html:has(body > :is(.moz-text-plain, .moz-text-flowed)),
+body:has(> :is(.moz-text-plain, .moz-text-flowed)) {
+  background-color: #262626 !important;
+  color: #efefed !important;
+}
+body:has(> :is(.moz-text-plain, .moz-text-flowed)) { margin: 0; }
+body > :is(.moz-text-plain, .moz-text-flowed) {
+  max-inline-size: 74ch;
+  margin: 1.15em 0;
+  padding-inline: clamp(10px, 1.6vw, 26px);
+  font-size: max(1rem, 1em) !important;
+  color: inherit !important;
+}
+body > :is(.moz-text-plain, .moz-text-flowed),
+body > .moz-text-plain pre {
+  font-family: var(--classic-ui-font) !important;
+  line-height: 1.5;
+}
+body:has(> :is(.moz-text-plain, .moz-text-flowed)) a { color: #78c6fb; }
+
+/* Supply a reading surface for simple HTML mail. Authored HTML layouts and
+   Thunderbird's own dark-mode conversion keep their own foreground/background pairs. */
+html:not([style]):has(body:not([style], [bgcolor], [text], [background]) > .moz-text-html:not([style])):not(
+  :has(style, link[rel~="stylesheet"]:not([href^="chrome:"]), .moz-text-html :is([style], [bgcolor], [color], [background]))
+) {
+  background-color: #262626;
+  color: #efefed;
+
+  & body { background-color: #262626; color: #efefed; margin: 0; }
+  & .moz-text-html {
+    overflow-wrap: break-word;
+    max-inline-size: 74ch;
+    margin: 1.15em 0;
+    padding-inline: clamp(10px, 1.6vw, 26px);
+    font-family: var(--classic-ui-font);
+    line-height: 1.5;
+  }
+  & a { color: #78c6fb; }
+}

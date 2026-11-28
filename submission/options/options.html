@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="extensionName"></title>
+  <link rel="stylesheet" href="options.css">
+  <script src="../font-choice.js" defer></script>
+  <script src="options.js" defer></script>
+  <script src="layout.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1 data-i18n="extensionName"></h1>
+    <label for="mail-font" data-i18n="mailFont"></label>
+    <select id="mail-font">
+      <option value="heros" data-i18n="herosFont"></option>
+      <option value="outlook" data-i18n="outlookFont"></option>
+      <option value="noto" data-i18n="notoFont"></option>
+    </select>
+    <p data-i18n="layoutNote"></p>
+    <button type="button" id="apply-layout" data-i18n="applyLayout"></button>
+    <p id="layout-status" role="status"></p>
+  </main>
+</body>
+</html>

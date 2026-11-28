@@ -1,0 +1,53 @@
+[
+  {
+    "namespace": "classicMail",
+    "functions": [
+      {
+        "name": "setFont",
+        "type": "function",
+        "description": "Applies the chosen font to the native Mail windows styled by this extension.",
+        "parameters": [{ "name": "font", "type": "string", "enum": ["heros", "outlook", "noto"] }]
+      },
+      {
+        "name": "prepareView",
+        "type": "function",
+        "async": true,
+        "description": "Saves the undo information before the background page applies its Mail tab defaults.",
+        "parameters": [
+          { "name": "tabId", "type": "integer" },
+          { "name": "originalModes", "type": "array", "items": { "$ref": "mailTabs.FolderMode" } },
+          { "name": "themedModes", "type": "array", "items": { "$ref": "mailTabs.FolderMode" } }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "name": "onHeaderRequest",
+        "type": "function",
+        "description": "Requests sender details or opens the full header for the message displayed in a native reader.",
+        "parameters": [
+          { "name": "messageId", "type": "integer" },
+          { "name": "action", "type": "string", "enum": ["summary", "open"] }
+        ]
+      },
+      {
+        "name": "onReaderColorsChanged",
+        "type": "function",
+        "description": "Reports Thunderbird's dark-reader switch on registration and whenever the user changes it.",
+        "parameters": [{ "name": "enabled", "type": "boolean" }]
+      },
+      {
+        "name": "onCardTextNeeded",
+        "type": "function",
+        "description": "Requests a display name or a plain-text excerpt for a visible native message card.",
+        "parameters": [{
+          "name": "details",
+          "choices": [
+            { "type": "object", "properties": { "formattedSender": { "type": "string" } } },
+            { "type": "object", "properties": { "messageId": { "type": "integer" } } }
+          ]
+        }]
+      }
+    ]
+  }
+]

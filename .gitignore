@@ -1,0 +1,16 @@
+# Personal reference images, local backups and build/reviewer output.
+/BUILD_BRIEF.md
+/references/
+/backups/
+/dist/
+/review/*
+!/review/thunderbird-vanilla-175.png
+!/review/outlook-classic-same-inbox-175.png
+
+# Local configuration and credentials.
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+*.pyc

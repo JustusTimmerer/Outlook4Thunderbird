@@ -1,0 +1,34 @@
+{
+  "manifest_version": 2,
+  "default_locale": "en",
+  "name": "__MSG_extensionName__",
+  "version": "0.1.9",
+  "description": "__MSG_extensionDescription__",
+  "author": "Classic Mail",
+  "icons": { "48": "skin/icons/classic-mail.svg", "96": "skin/icons/classic-mail.svg" },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "classic-mail@outlook4thunderbird.local",
+      "strict_min_version": "161.0",
+      "strict_max_version": "161.*"
+    }
+  },
+  "permissions": ["messagesRead", "scripting"],
+  "web_accessible_resources": [
+    "skin/fonts/selawk.woff2", "skin/fonts/selawksb.woff2", "skin/fonts/selawkb.woff2", "skin/fonts/noto-sans.ttf",
+    "skin/fonts/heros/texgyreheros-regular.otf", "skin/fonts/heros/texgyreheros-bold.otf",
+    "skin/fonts/heros/texgyreheros-italic.otf", "skin/fonts/heros/texgyreheros-bolditalic.otf"
+  ],
+  "options_ui": { "page": "options/options.html", "open_in_tab": true },
+  "background": { "scripts": ["font-choice.js", "header-text.js", "mail-domains.js", "sender-details.js", "background.js"], "persistent": true },
+  "experiment_apis": {
+    "classicMail": {
+      "schema": "experiment/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "paths": [["classicMail"]],
+        "script": "experiment/mail.js"
+      }
+    }
+  }
+}

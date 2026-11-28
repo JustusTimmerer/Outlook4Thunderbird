@@ -1,0 +1,47 @@
+@import url("fonts/ui.css");
+
+@media not (forced-colors) {
+  :root:has(#mailButton.current) {
+    color-scheme: dark;
+    font-family: var(--classic-ui-font);
+    --unified-toolbar-padding: 1px;
+    --unified-toolbar-minimal-height: 26px;
+    --unified-drag-space: 12px;
+
+    & :is(#navigation-toolbox, #unifiedToolbarContainer, #tabs-toolbar, #spacesToolbar, #status-bar) {
+      background-color: #101010;
+      color: #eeeeec;
+      border-color: #3c3c3c;
+    }
+
+    & #unifiedToolbarContent {
+      min-block-size: 30px;
+      padding-block: 2px;
+      gap: 3px;
+    }
+    & #unifiedToolbarContent [item-id="search-bar"] { max-inline-size: 470px; }
+
+    & #unifiedToolbar .unified-toolbar-button {
+      align-items: center;
+      min-block-size: 26px;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 3px;
+      color: #ededeb;
+      font: 500 0.94em var(--classic-ui-font);
+    }
+
+    & #unifiedToolbarContent [item-id="write-message"] .button-icon { color: #eac785; }
+    & #unifiedToolbarContent [item-id="get-messages"] .button-icon { color: #8cc8ed; }
+
+    & #spacesToolbar { background-color: #0c0c0c; }
+    & #mailButton.current {
+      background-color: #203544;
+      color: #76c7ff;
+      box-shadow: inset 2px 0 #58b8fe;
+    }
+    & #tabs-toolbar { background-color: #191919; }
+    & .tabmail-tab[selected] .tab-background { background-color: #2b2b2b; }
+    & #status-bar { font-size: 0.9em; }
+  }
+}

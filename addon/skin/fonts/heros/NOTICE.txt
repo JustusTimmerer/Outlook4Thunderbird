@@ -1,0 +1,14 @@
+TeX Gyre Heros 2.609, 31 March 2026
+
+The four OpenType files in this directory are the original regular, bold,
+italic and bold italic faces from the TeX Gyre Heros distribution.
+Copyright 2007–2009 for TeX Gyre extensions by Bogusław Jackowski and
+Janusz M. Nowacki on behalf of TeX Users Groups. Vietnamese characters
+were added by Hàn Thế Thành. Heros is based on URW Nimbus Sans L.
+
+The accompanying GUST Font License applies to these fonts. The complete
+original work, including its documentation and manifest, is available at
+https://www.gust.org.pl/projects/e-foundry/tex-gyre/heros/tg_heros-TDS_distr-2_609-31_03_2026.zip
+
+Project information is available at
+https://www.gust.org.pl/projects/e-foundry/tex-gyre/heros
