@@ -221,85 +221,31 @@ test("multiple authors, malformed Sender and conflicting reply fields get distin
   assert.deepEqual(Array.from(unreadable.warnings, w => w.field), ["From", "Reply-To"]);
 });
 
-test("switching mail and closing tabs invalidate older public toolbar checks", async () => {
-  let onClick, removed, opened;
-  const pending = new Map();
-  const visible = {};
-  const store = (key, field) => async details => { visible[key] = details[field]; };
-  const code = load(["submission/background.js"], {
-    messenger: {
-      i18n: { getMessage: key => key }, theme: { onUpdated: { addListener() {} } },
-      windows: { getAll: async () => [], onCreated: { addListener() {} } },
-      tabs: { query: async () => [], onRemoved: { addListener: fn => { removed = fn; } } },
-      messageDisplay: { onMessageDisplayed: { addListener() {} }, getDisplayedMessage: async () => ({ id: 31 }) },
-      messageDisplayAction: {
-        setTitle: store("title", "title"), setLabel: store("label", "label"), setBadgeText: store("badge", "text"),
-        setBadgeBackgroundColor: async () => {}, setBadgeTextColor: async () => {},
-        onClicked: { addListener: fn => { onClick = fn; } },
-      },
-    },
-    senderDetails: id => new Promise(resolve => pending.set(id, resolve)),
-    openFullHeader: id => { opened = id; },
-  });
-  const old = code.inspect(8, { id: 20 });
-  await new Promise(setImmediate);
-  const current = code.inspect(8, { id: 21 });
-  await new Promise(setImmediate);
-  pending.get(21)({ text: "new", warnings: [], reportedFailure: "" });
-  await current;
-  pending.get(20)({ text: "old", warnings: [{}], reportedFailure: "" });
-  await old;
-  assert.equal(visible.title, "new\n\nopenHeader");
-  assert.equal(visible.badge, "");
-  const closing = code.inspect(8, { id: 22 });
-  await new Promise(setImmediate);
-  removed(8);
-  pending.get(22)({ text: "closed", warnings: [{}], reportedFailure: "" });
-  await closing;
-  assert.equal(visible.title, "loading");
-  await onClick({ id: 8 });
-  assert.equal(opened, 31);
+test("German includes every default English message", () => {
+  const german = require("../addon/_locales/de/messages.json");
+  assert.deepEqual(Object.keys(german).sort(), Object.keys(messages).sort());
 });
 
-test("the public palette preserves any selected theme before applying a global palette", async () => {
-  const updated = [];
-  let created, changed;
-  const windows = [{ id: 1 }, { id: 2 }];
-  const themes = new Map([[2, { properties: { color_scheme: "light" } }]]);
-  const event = { addListener() {} };
-  load(["submission/background.js"], { messenger: {
-    windows: { getAll: async () => windows, onCreated: { addListener: listener => { created = listener; } } },
-    theme: {
-      getCurrent: async id => themes.get(id) ?? { colors: null, images: null, properties: null },
-      update: async palette => { updated.push(palette); for (const win of windows) themes.set(win.id, palette); },
-      onUpdated: { addListener: listener => { changed = listener; } },
-    },
-    tabs: { query: async () => [], onRemoved: event }, messageDisplay: { onMessageDisplayed: event },
-    messageDisplayAction: { onClicked: event, setBadgeBackgroundColor: async () => {}, setBadgeTextColor: async () => {} },
-  } });
-  await new Promise(setImmediate);
-  assert.equal(updated.length, 0);
-  await created({ id: 4 });
-  assert.equal(updated.length, 0);
-  themes.delete(2);
-  await changed({ theme: { colors: null, images: null, properties: null } });
-  assert.equal(updated.length, 1);
-  assert.equal(updated[0].colors.sidebar, "#141414");
-});
+test("every translation preserves the values inserted into each message", () => {
+  const locales = path.join(__dirname, "../addon/_locales");
+  for (const entry of fs.readdirSync(locales, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const catalog = JSON.parse(fs.readFileSync(path.join(locales, entry.name, "messages.json"), "utf8"));
+    for (const [key, translation] of Object.entries(catalog)) {
+      const location = entry.name + "/" + key;
+      assert.ok(Object.hasOwn(messages, key), location);
+      assert.equal(typeof translation.message, "string", location);
+      assert.ok(translation.message.trim(), location);
 
-test("submission sources can use only the public APIs needed for the theme and mail inspection", () => {
-  const full = require("../addon/manifest.json");
-  const candidate = require("../submission/manifest.json");
-  assert.notEqual(full.browser_specific_settings.gecko.id, candidate.browser_specific_settings.gecko.id);
-  assert.deepEqual(candidate.permissions.toSorted(), ["messagesRead", "theme"]);
-  assert.equal(candidate.experiment_apis, undefined);
-  assert.equal(candidate.theme_experiment, undefined);
-  assert.equal(candidate.web_accessible_resources, undefined);
-  for (const edition of ["addon", "submission"]) {
-    const en = require("../" + edition + "/_locales/en/messages.json");
-    const de = require("../" + edition + "/_locales/de/messages.json");
-    assert.deepEqual(Object.keys(en).sort(), Object.keys(de).sort());
-    for (const key of Object.keys(en)) assert.deepEqual(en[key].placeholders, de[key].placeholders);
+      const expected = messages[key].placeholders ?? {};
+      const actual = translation.placeholders ?? {};
+      const names = Object.keys(expected).sort();
+      assert.deepEqual(Object.keys(actual).sort(), names, location);
+      for (const name of names) assert.equal(actual[name].content, expected[name].content, location);
+
+      const used = new Set(Array.from(translation.message.matchAll(/\$(\w+)\$/g), match => match[1].toLowerCase()));
+      assert.deepEqual([...used].sort(), names, location);
+    }
   }
 });
 

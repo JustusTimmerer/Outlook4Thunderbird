@@ -4,21 +4,27 @@ Outlook Classic Style brings a charcoal reading pane, flat message list and comp
 
 The full add-on for Thunderbird 161.x is available under **Releases**. [Same inbox in stock Thunderbird](review/thunderbird-vanilla-175.png) · [Add-on source](addon/)
 
-![Outlook Classic Style showing a sample inbox and the reading pane](review/outlook-classic-same-inbox-175.png)
-
-## Submission edition
-
-**Charcoal Mail** is the independently installable public-API edition. It applies a dark palette, shows sender warnings and routing details on a native message toolbar button, and opens the original header. It offers the native vertical layout and Favorite Folders as an explicit choice. The full edition provides the custom card heights, body excerpts, inline avatar, message actions, date and application typography. Charcoal Mail’s font choice applies to its full-header viewer. To build it, run `python3 build.py --edition submission`. [Source](submission/) · [Privacy statement and reviewer notes](SUBMISSION.md)
-
-The two editions have separate add-on IDs. Charcoal Mail applies its palette over Thunderbird’s System theme. An explicitly selected theme keeps its own colors. The screenshots show the same synthetic inbox with each message addressed to a reserved test domain.
+![Outlook Classic Style showing the same sample inbox and the reading pane](review/outlook-classic-same-inbox-175.png)
 
 ## Install or update
 
 Download `outlook-classic-style-0.1.9.xpi` from the release. In Thunderbird, open **☰ → Add-ons and Themes → Extensions**, open the gear menu and select **Install Add-on From File…**. In German the command is **Add-on aus Datei installieren…**. The XPI updates an existing **Classic Mail** or **Outlook Classic Style** installation.
 
+## Languages and translations
+
+The add-on’s settings, sender warnings, tooltips and full-header viewer are available in **English and German**. If a translation is missing for your language, the add-on falls back to English. Thunderbird supplies its own menu labels and headings such as “Today”. Dates and times follow your Thunderbird regional settings.
+
+We welcome new languages and corrections to existing translations. Even one clearer sender warning helps. To contribute without editing code, open an issue with the language, the text you saw and your suggested wording. [Suggest a translation](https://github.com/JustusTimmerer/Outlook4Thunderbird/issues/new)
+
+To send a translation as a pull request, copy the English catalog to `addon/_locales/<locale>/messages.json`. For example, French uses `addon/_locales/fr/messages.json`.
+
+1. Set the `pageLanguage` message to your language tag, such as `fr`. Translate the `message` values you want to contribute. You can omit entries you haven’t translated yet. [English catalog](addon/_locales/en/messages.json) · [German example](addon/_locales/de/messages.json)
+2. Keep message keys, placeholder definitions and tokens such as `$FIELDS$` and `$REASON$`. You can move the tokens to suit the grammar. Keep mail header names such as `From` and `Reply-To` recognizable so readers can find them in the original message.
+3. Run `node --test tests/review.test.cjs` to check the catalog, then open a pull request. The build picks up new language folders automatically.
+
 ## Choose a font
 
-Open **Erweiterungen → Outlook Classic Style** and click its options button (gear). Under **Schriftart der E-Mail-Ansicht**, choose **TeX Gyre Heros (Helvetica-Stil)**, **Outlook (Segoe UI / Selawik)** or **Noto Sans**. A saved choice takes effect immediately and carries over through updates. Thunderbird uses Heros when there is no saved choice. Messages with their own HTML typography retain it.
+Open **Add-ons and Themes → Extensions → Outlook Classic Style** and click its options button (gear). Under **Mail interface font**, choose **TeX Gyre Heros (Helvetica style)**, **Outlook (Segoe UI / Selawik)** or **Noto Sans**. A saved choice takes effect immediately and carries over through updates. Thunderbird uses Heros when there is no saved choice. Messages with their own HTML typography retain it.
 
 The package includes the regular, italic, bold and bold italic OpenType faces of TeX Gyre Heros. The Outlook option prefers installed Segoe UI and falls back to bundled Selawik. The Noto Sans option also includes a local fallback. [Heros source and attribution](addon/skin/fonts/heros/NOTICE.txt) · [GUST Font License](addon/skin/fonts/heros/GUST-FONT-LICENSE.txt) · [Noto Sans release](https://github.com/notofonts/latin-greek-cyrillic/releases/tag/NotoSans-v2.015) · [Noto Sans license](addon/skin/fonts/NotoSans-LICENSE.txt) · [Microsoft Selawik](https://github.com/microsoft/Selawik) · [Selawik license](addon/skin/fonts/LICENSE.txt)
 
@@ -56,12 +62,18 @@ Thunderbird’s **full access** prompt comes from the bundled Experiment. It att
 
 ## Build and verification
 
-Run `python3 build.py --source` from this directory to produce the two XPIs and the public edition’s source ZIP. Use `python3 build.py --edition submission` for the submission XPI alone. Run `node --test tests/review.test.cjs` for the regression tests. The full edition targets Thunderbird 161.x because its native styling and virtualized message list depend on that version’s UI.
+From a checkout or an extracted source ZIP, run `python3 build.py` to create the installable XPI in `dist/`. Run `node --test tests/review.test.cjs` for the regression tests. Both commands work offline using the standard libraries supplied with Python and Node.js. To reproduce a published XPI, check out its matching release tag. To make a source ZIP that someone else can build and test, run `python3 build.py --source`.
 
-Version 0.1.8 passed 39 automated tests. The 23 sender scenarios were also opened as local messages in each edition on Thunderbird 161.0. Checks covered same-domain aliases and delegates, misleading display names, lookalike and private-hosting domains, UTF-8 and MIME-encoded addresses, unreadable entries and conflicting authentication claims. The public XPI passed all 82 local reviewer checks and rebuilt byte-for-byte from its source archive. [Sender scenarios](tests/sender-scenarios.json) · [Regression tests](tests/review.test.cjs)
+The add-on targets Thunderbird 161.x because its native styling and virtualized message list depend on that version’s UI. The 23 sender scenarios were opened as local messages on Thunderbird 161.0. Checks covered same-domain aliases and delegates, misleading display names, lookalike and private-hosting domains, UTF-8 and MIME-encoded addresses, unreadable entries and conflicting authentication claims. [Sender scenarios](tests/sender-scenarios.json) · [Regression tests](tests/review.test.cjs)
 
 Tested in a separate German profile on Flathub Thunderbird 161.0 at 175% scaling. A 12,036-message sample inbox covered grouped scrolling, collapsing and expanding dates, keyboard navigation, two- and three-line cards, and dragging both pane dividers. Sender tests covered multiple authors, a changed reply address, forwarding, duplicate headers, reported DMARC failures, and rapid message switches. The font update was tested from 0.1.2 with no saved choice and from 0.1.3 with Noto Sans selected. Checks covered switching all three fonts in the mail UI, live changes in the full-header viewer, the dark-reader switch, two-line cards and loading all four bundled Heros faces in the reader.
 
 The 0.1.5 update was tested from 0.1.4 at 100%, 150% and 175%, with 12- and 16-pixel interface fonts. Checks covered narrow reading panes, split reply buttons, keyboard access to More and the light/dark switch, and standalone message windows. German, US English and custom date patterns were checked with today’s mail, a timestamp crossing midnight locally, a missing recipient and invalid dates.
 
-Version 0.1.6 was checked in two isolated Thunderbird 161.0 profiles. The public XPI passed 82 checks in Thunderbird's reviewer tool 2.8.1 with zero findings and rebuilt byte-for-byte from its source ZIP. Live checks covered sender warnings, original headers, theme changes, and both sides of the Return-Path domain comparison. The full edition also passed 144 reader layout checks at 100%, 150% and 175%, plus grouped scrolling in the 12,036-message folder, keyboard navigation, live regional date changes and recovery with a damaged settings backup.
+Version 0.1.6 passed 144 reader layout checks at 100%, 150% and 175%, plus grouped scrolling in the 12,036-message folder, keyboard navigation, live regional date changes and recovery with a damaged settings backup.
+
+## License
+
+The project’s original code, documentation and translations are available under the MIT License. You can use, modify and redistribute them, including commercially. Include the copyright and permission notice with copies or substantial portions. [MIT License](LICENSE)
+
+The bundled fonts and data carry their own licenses. TeX Gyre Heros uses the GUST Font License, Selawik and Noto Sans use the SIL Open Font License 1.1, and the Public Suffix List uses the Mozilla Public License 2.0. [Heros](addon/skin/fonts/heros/GUST-FONT-LICENSE.txt) · [Selawik](addon/skin/fonts/LICENSE.txt) · [Noto Sans](addon/skin/fonts/NotoSans-LICENSE.txt) · [Public Suffix List notice](addon/data/public_suffix_list.dat#L1-L3)
