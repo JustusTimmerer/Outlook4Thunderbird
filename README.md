@@ -28,7 +28,7 @@ Open **Add-ons and Themes → Extensions → Outlook Classic Style** and click i
 
 The package includes the regular, italic, bold and bold italic OpenType faces of TeX Gyre Heros. The Outlook option prefers installed Segoe UI and falls back to bundled Selawik. The Noto Sans option also includes a local fallback. [Heros source and attribution](addon/skin/fonts/heros/NOTICE.txt) · [GUST Font License](addon/skin/fonts/heros/GUST-FONT-LICENSE.txt) · [Noto Sans release](https://github.com/notofonts/latin-greek-cyrillic/releases/tag/NotoSans-v2.015) · [Noto Sans license](addon/skin/fonts/NotoSans-LICENSE.txt) · [Microsoft Selawik](https://github.com/microsoft/Selawik) · [Selawik license](addon/skin/fonts/LICENSE.txt)
 
-## Inspect a sender
+## Mail Header Forgery Alerts
 
 **Spot a fake bank alert before you reply.** A “Your bank account will be deleted in 48 hours if you don’t act!” email might put your bank’s address in `From` and direct replies to an unrelated domain. Outlook Classic Style flags `Reply-To` with an amber warning right in the reading pane. The add-on reads the headers locally, checks whether email addresses embedded in display names match the actual mailboxes, and uses the bundled Public Suffix List to compare the registered domains of reply, sending and bounce addresses with `From`. It also flags problems such as a missing `From` or a repeated `Reply-To`. Scams with consistent headers can still slip through, and legitimate mail can also trigger a warning.
 
@@ -75,6 +75,15 @@ Tested in a separate German profile on Flathub Thunderbird 161.0 at 175% scaling
 The 0.1.5 update was tested from 0.1.4 at 100%, 150% and 175%, with 12- and 16-pixel interface fonts. Checks covered narrow reading panes, split reply buttons, keyboard access to More and the light/dark switch, and standalone message windows. German, US English and custom date patterns were checked with today’s mail, a timestamp crossing midnight locally, a missing recipient and invalid dates.
 
 Version 0.1.6 passed 144 reader layout checks at 100%, 150% and 175%, plus grouped scrolling in the 12,036-message folder, keyboard navigation, live regional date changes and recovery with a damaged settings backup.
+
+## AI Disclaimer
+
+Everything in this readme, except this paragraph, is written by Codex. 
+The Code is AI, many implementation details are AI and I did not review the code in detail by hand. 
+My own part in this: I had the use case - recently switching from Windows to Linux. And I'd consider myself a power user who greatly appreciates a good UI. Being faced with the alternatives to Outlook I basically gave Codex a screenshot and told it to replicate the look. 
+A lot of fine tuning, testing, reprompting, security checks if everything works as intended were done by me. I am a developer myself, so I know what to look for and I hope I did my due dilligence to not ship the next slop product I tried to escape from when running from Microsoft. 
+This is by no means a completed product. It simply is good enough for me to use it myself and I was asked to share it, so here we are. 
+A lot of languages are not supported yet. Likely some other features are missing as well. If you want to contribute, do so. If you are no dev yourself and would like another language featured, I can implement that for you free of charge. I just don't want to implement all languages ahead of time without there being a single user. 
 
 ## License
 
