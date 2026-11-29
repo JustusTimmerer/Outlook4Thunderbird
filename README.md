@@ -8,7 +8,7 @@ The full add-on for Thunderbird 161.x is available under **Releases**. [Same inb
 
 ## Install or update
 
-Download `outlook-classic-style-0.1.9.xpi` from the release. In Thunderbird, open **☰ → Add-ons and Themes → Extensions**, open the gear menu and select **Install Add-on From File…**. In German the command is **Add-on aus Datei installieren…**. The XPI updates an existing **Classic Mail** or **Outlook Classic Style** installation.
+Download the XPI from **Releases**, or run `python3 build.py` to build the version in this checkout. In Thunderbird, open **☰ → Add-ons and Themes → Extensions**, open the gear menu and select **Install Add-on From File…**. In German the command is **Add-on aus Datei installieren…**. The XPI updates an existing **Classic Mail** or **Outlook Classic Style** installation.
 
 ## Languages and translations
 
@@ -30,6 +30,10 @@ The package includes the regular, italic, bold and bold italic OpenType faces of
 
 ## Inspect a sender
 
+**Spot a fake bank alert before you reply.** A “Your bank account will be deleted in 48 hours if you don’t act!” email might put your bank’s address in `From` and direct replies to an unrelated domain. Outlook Classic Style flags `Reply-To` with an amber warning right in the reading pane. The add-on reads the headers locally, checks whether email addresses embedded in display names match the actual mailboxes, and uses the bundled Public Suffix List to compare the registered domains of reply, sending and bounce addresses with `From`. It also flags problems such as a missing `From` or a repeated `Reply-To`. Scams with consistent headers can still slip through, and legitimate mail can also trigger a warning.
+
+![Thunderbird flags a sample bank alert because replies go to verify@bank-support-48h.example, outside the claimed sender’s domain](review/sender-warning.png)
+
 The reading pane shows the subject above the sender’s name and full email address. Hover over the sender or their initials, or focus either with the keyboard, to see all recorded sender and reply addresses, forwarding fields, delivery hops and authentication results. Click the initials, the tooltip or an amber warning to open the full original header. The viewer preserves repeated fields, folding and source order. It displays invisible direction and control characters explicitly.
 
 An amber warning names the fields that disagree. It appears when any of these checks finds a discrepancy.
@@ -48,7 +52,7 @@ A message can carry its own `Authentication-Results` text. A trustworthy verdict
 ## Layout and controls
 
 - Drag either pane divider to adjust the width. The folder tree meets the message list at a single divider.
-- Date-sorted cards show day headings. With **Group by Sort** enabled, the compact date bars are collapsible.
+- Date-sorted cards use Thunderbird’s **Group by Sort** with the same standalone, collapsible headings in every folder. The add-on sets this default the first time it displays a folder sorted by date. Later changes in Thunderbird’s sort menu are saved for that folder.
 - Under **Settings → Appearance**, two-line cards show sender, time and subject. Three-line cards add a body excerpt. A blue rail marks unread mail.
 - The reading pane groups the light/dark switch with Reply, Forward and the other actions. The horizontal three-dot button opens **More**. The full weekday, calendar date and time appear below the actions on the right, including for today’s mail. They follow Thunderbird’s **Date and Time Formatting** settings. [Thunderbird’s regional formatting settings](https://support.mozilla.org/en-US/kb/customize-date-time-formats-thunderbird)
 - **Favoriten-Ordner** sits above the account tree. Right-click a folder and select **Favoriten-Ordner** to include it. Right-click the Mail toolbar to customize **Verfassen**, **Abrufen** and the other buttons.

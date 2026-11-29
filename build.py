@@ -57,7 +57,8 @@ def build(include_source=False):
     if include_source:
         sources = {path.relative_to(ROOT).as_posix(): path for path in files.values()}
         for name in ("build.py", "README.md", "tests/review.test.cjs", "tests/sender-scenarios.json",
-                     "review/thunderbird-vanilla-175.png", "review/outlook-classic-same-inbox-175.png"):
+                     "review/thunderbird-vanilla-175.png", "review/outlook-classic-same-inbox-175.png",
+                     "review/sender-warning.png"):
             sources[name] = ROOT / name
         write_archive(ROOT / "dist" / f"{basename}-source.zip", sources)
 

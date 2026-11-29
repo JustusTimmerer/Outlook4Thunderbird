@@ -1,6 +1,5 @@
 const { ExtensionCommon } = ChromeUtils.importESModule("resource://gre/modules/ExtensionCommon.sys.mjs");
 const { ExtensionSupport } = ChromeUtils.importESModule("resource:///modules/ExtensionSupport.sys.mjs");
-const { CalMetronome } = ChromeUtils.importESModule("resource:///modules/CalMetronome.sys.mjs");
 const { getState, storeState } = ChromeUtils.importESModule("resource:///modules/CustomizationState.mjs");
 const { getDefaultItemIdsForSpace } = ChromeUtils.importESModule("resource:///modules/CustomizableItems.sys.mjs");
 
@@ -138,6 +137,19 @@ function restoreDefaults(state, paneModes, panes, quitting, keepChoices) {
 }
 
 const GROUP_HEADER = 0x20000000; // MSG_VIEW_FLAG_DUMMY.
+
+function applyDefaultDateGrouping(win, wrapper) {
+  const folder = wrapper.displayedFolder;
+  const key = "outlookClassicDateGrouping";
+  // Record the default once per folder so later choices in Thunderbird's
+  // sort menu survive reopening the folder and restarting the app.
+  if (folder.getStringProperty(key) === "true") return;
+  if (!wrapper.showGroupedBySort) {
+    win.sortController.groupBySort();
+    win.goDoCommand("cmd_expandAllThreads");
+  }
+  folder.setStringProperty(key, "true");
+}
 
 function observeDateSettings(update) {
   const topics = ["intl:app-locales-changed", "intl:system-locales-changed"];
@@ -295,21 +307,10 @@ class Cards {
     this.changedSenders = new WeakMap();
     this.cache = new Map();
     this.pending = new Set();
+    this.checkedGrouping = new WeakSet();
     this.frame = 0;
     this.closed = false;
     this.cardClass = win.customElements.get("thread-card");
-    const updateDates = () => {
-      this.date = new Services.intl.DateTimeFormat(undefined, { dateStyle: "long" });
-      const date = this.date;
-      win.document.l10n.formatValues([{ id: "message-group-today" }, { id: "message-group-yesterday" }]).then(labels => {
-        if (this.closed || date !== this.date) return;
-        this.dayLabels = labels;
-        this.schedule();
-      }).catch(Cu.reportError);
-      this.schedule();
-    };
-    this.stopObservingDates = observeDateSettings(updateDates);
-    updateDates();
     this.observer = new win.MutationObserver(changes => {
       if (changes.some(change => !change.target.classList?.contains("classic-excerpt"))) {
         this.schedule();
@@ -325,7 +326,6 @@ class Cards {
     win.document.addEventListener("visibilitychange", this.schedule);
     win.addEventListener("folderURIChanged", this.schedule);
     win.addEventListener("online", this.retry);
-    CalMetronome.on("day", this.schedule);
     this.schedule();
   }
 
@@ -366,39 +366,29 @@ class Cards {
     }
   }
 
-  dateGroup(view, index, header, sort, today, yesterday) {
-    const types = Ci.nsMsgViewSortType;
-    if (this.win.gViewWrapper?.showGroupedBySort ||
-        (sort !== types.byDate && sort !== types.byReceived) || view.getLevel(index) > 0) {
-      return "";
-    }
-    const timestamp = hdr => (sort === types.byReceived && hdr.getUint32Property("dateReceived")) || hdr.dateInSeconds;
-    const day = new Date(timestamp(header) * 1000);
-    if (index > 0) {
-      const previous = view.getMsgHdrAt(index - 1);
-      if (previous && day.toDateString() === new Date(timestamp(previous) * 1000).toDateString()) {
-        return "";
-      }
-    }
-    const key = day.toDateString();
-    if (key === today && this.dayLabels?.[0]) return this.dayLabels[0];
-    if (key === yesterday && this.dayLabels?.[1]) return this.dayLabels[1];
-    return this.date.format(day);
-  }
-
   render() {
     const { win, tree } = this;
-    const view = win.gDBView;
-    const types = Ci.nsMsgViewSortType;
-    const groupedDates = view && win.gViewWrapper?.showGroupedBySort &&
-      (view.sortType === types.byDate || view.sortType === types.byReceived) &&
-      tree.getAttribute("rows") === "thread-card";
+    const { byDate, byReceived } = Ci.nsMsgViewSortType;
+    const cardView = tree.getAttribute("rows") === "thread-card";
+    const wrapper = win.gViewWrapper;
+    const sort = win.gDBView?.sortType;
+    const dateSort = sort === byDate || sort === byReceived;
+    if (cardView && dateSort && !win.document.hidden && wrapper?.displayedFolder && !this.checkedGrouping.has(wrapper)) {
+      this.checkedGrouping.add(wrapper);
+      try {
+        applyDefaultDateGrouping(win, wrapper);
+      } catch (error) {
+        Cu.reportError(error);
+      }
+    }
+    const view = win.gDBView; // Grouping can replace the native view.
+    const groupedDates = view && cardView && dateSort && wrapper?.showGroupedBySort;
     if (this.groups && !groupedDates) {
       this.groups.close();
       this.groups = null;
       tree.reset();
     }
-    if (!view || win.document.hidden || tree.getAttribute("rows") !== "thread-card") return;
+    if (!view || win.document.hidden || !cardView) return;
     const bounds = tree.getBoundingClientRect();
     if (!bounds.height || !bounds.width) return;
     // The same metric drives both visible rows and the virtual scroll spacers.
@@ -414,11 +404,6 @@ class Cards {
       tree.reset();
       return;
     }
-    const now = new Date();
-    const today = now.toDateString();
-    now.setDate(now.getDate() - 1);
-    const yesterday = now.toDateString();
-    const sort = view.sortType;
     for (const row of tree.querySelectorAll("tr.card-layout")) {
       if (row.view !== view || !Number.isInteger(row.index) || row.index < 0 || row.index >= view.rowCount || !row.dataset.properties) continue;
       const box = row.getBoundingClientRect();
@@ -428,15 +413,10 @@ class Cards {
       let excerpt = card.querySelector(".classic-excerpt");
       if (view.getFlagsAt(row.index) & GROUP_HEADER) {
         excerpt?.remove();
-        card.removeAttribute("data-classic-day");
         continue;
       }
       const header = view.getMsgHdrAt(row.index);
       if (!header) continue;
-      const day = this.dateGroup(view, row.index, header, sort, today, yesterday);
-      if (day) card.setAttribute("data-classic-day", day);
-      else card.removeAttribute("data-classic-day");
-
       this.formatSender(row.senderLine);
       if (compact) {
         excerpt?.remove();
@@ -482,7 +462,6 @@ class Cards {
 
   close(unloading) {
     this.closed = true;
-    this.stopObservingDates();
     this.observer.disconnect();
     this.resize.disconnect();
     this.win.cancelAnimationFrame(this.frame);
@@ -491,9 +470,7 @@ class Cards {
     this.win.document.removeEventListener("visibilitychange", this.schedule);
     this.win.removeEventListener("folderURIChanged", this.schedule);
     this.win.removeEventListener("online", this.retry);
-    CalMetronome.off("day", this.schedule);
     for (const el of this.tree.querySelectorAll(".classic-excerpt")) el.remove();
-    for (const el of this.tree.querySelectorAll("[data-classic-day]")) el.removeAttribute("data-classic-day");
     for (const el of this.tree.querySelectorAll(".sender[title]")) {
       const change = this.changedSenders.get(el);
       if (change && el.title === change.address && el.textContent === change.name) el.textContent = change.address;

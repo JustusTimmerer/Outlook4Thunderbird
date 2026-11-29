@@ -230,20 +230,6 @@ body#paneLayout.layout-vertical:not(.account-central) {
   unicode-bidi: plaintext;
 }
 #threadPane #threadTree.cards-row-compact .classic-excerpt { display: none; }
-#threadPane #threadTree[rows="thread-card"] .card-layout .card-container[data-classic-day] {
-  justify-content: space-between;
-}
-#threadPane #threadTree .card-container[data-classic-day]::before {
-  content: attr(data-classic-day);
-  display: block;
-  flex: none;
-  padding-inline: 10px;
-  background: #373737;
-  color: #e4e4e2;
-  font-size: 0.78rem;
-  font-weight: 600;
-  line-height: 1.15;
-}
 #threadPane #threadTree[rows="thread-card"] .card-layout[data-properties~="dummy"] > td > .card-container {
   background: #373737;
 }

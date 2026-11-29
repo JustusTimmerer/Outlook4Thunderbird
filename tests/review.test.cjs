@@ -12,6 +12,14 @@ function load(files, globals = {}) {
   }
   return context;
 }
+
+function loadExperiment(globals = {}) {
+  return load(["addon/experiment/mail.js"], {
+    ChromeUtils: { importESModule: () => ({ ExtensionCommon: { ExtensionAPI: class {} } }) },
+    ...globals,
+  });
+}
+
 const header = load(["addon/header-text.js", "addon/header/header.js"], {
   document: { addEventListener() {} },
 });
@@ -249,10 +257,32 @@ test("every translation preserves the values inserted into each message", () => 
   }
 });
 
+test("native date grouping defaults once per folder and respects subsequent sort menu choices", () => {
+  const { applyDefaultDateGrouping } = loadExperiment();
+  const calls = [];
+  const win = {
+    sortController: { groupBySort: () => calls.push("groupBySort") },
+    goDoCommand: command => calls.push(command),
+  };
+  const folder = () => {
+    const properties = new Map();
+    return { getStringProperty: key => properties.get(key), setStringProperty: (key, value) => properties.set(key, value) };
+  };
+  const spam = folder();
+  applyDefaultDateGrouping(win, { displayedFolder: spam, showGroupedBySort: false });
+  assert.deepEqual(calls.splice(0), ["groupBySort", "cmd_expandAllThreads"]);
+  applyDefaultDateGrouping(win, { displayedFolder: spam, showGroupedBySort: false });
+  assert.deepEqual(calls, []);
+
+  const inbox = folder();
+  applyDefaultDateGrouping(win, { displayedFolder: inbox, showGroupedBySort: true });
+  applyDefaultDateGrouping(win, { displayedFolder: inbox, showGroupedBySort: false });
+  assert.deepEqual(calls, []);
+});
+
 test("settings recovery accepts old snapshots and preserves damaged snapshots for recovery", () => {
   let stored;
-  const code = load(["addon/experiment/mail.js"], {
-    ChromeUtils: { importESModule: () => ({ ExtensionCommon: { ExtensionAPI: class {} } }) },
+  const code = loadExperiment({
     Services: { prefs: { prefHasUserValue: () => true, getStringPref: () => stored } },
     console: { warn() {} },
   });

@@ -6,6 +6,7 @@
 /review/*
 !/review/thunderbird-vanilla-175.png
 !/review/outlook-classic-same-inbox-175.png
+!/review/sender-warning.png
 
 # Local configuration and credentials.
 .env
