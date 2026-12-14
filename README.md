@@ -2,13 +2,13 @@
 
 Outlook Classic Style brings a charcoal reading pane, flat message list and compact folder tree inspired by Outlook Classic to Thunderbird. Its default font is TeX Gyre Heros, an open-source Helvetica substitute. The font applies to the folders, message list, reading pane and plain-text mail. [TeX Gyre Heros](https://ctan.org/pkg/tex-gyre-heros)
 
-The full add-on for Thunderbird 161.x is available under **Releases**. [Same inbox in stock Thunderbird](review/thunderbird-vanilla-175.png) · [Add-on source](addon/)
+Version 0.1.13 targets Thunderbird 161.x through 163.x and has been tested on the 163 beta. Build it from this checkout with `python3 build.py`. [Same inbox in stock Thunderbird](review/thunderbird-vanilla-175.png) · [Add-on source](addon/)
 
 ![Outlook Classic Style showing the same sample inbox and the reading pane](review/outlook-classic-same-inbox-175.png)
 
 ## Install or update
 
-Download the XPI from **Releases**, or run `python3 build.py` to build the version in this checkout. In Thunderbird, open **☰ → Add-ons and Themes → Extensions**, open the gear menu and select **Install Add-on From File…**. In German the command is **Add-on aus Datei installieren…**. The XPI updates an existing **Classic Mail** or **Outlook Classic Style** installation.
+For a published version, download its XPI from **Releases**. For this checkout, run `python3 build.py` and use the XPI in `dist/`. In Thunderbird, open **☰ → Add-ons and Themes → Extensions**, open the gear menu and select **Install Add-on From File…**. In German the command is **Add-on aus Datei installieren…**. The XPI updates an existing **Classic Mail** or **Outlook Classic Style** installation.
 
 ## Languages and translations
 
@@ -51,6 +51,7 @@ A message can carry its own `Authentication-Results` text. A trustworthy verdict
 
 ## Layout and controls
 
+- In a mail folder, type in the top toolbar search field to filter the current message list. **Ctrl+K** (**Cmd+K** on macOS) focuses the field. **Esc** clears its text. The Quick Filter bar lets you choose which fields to match and combine your search with filters such as **Unread**.
 - Drag either pane divider to adjust the width. The folder tree meets the message list at a single divider.
 - Date-sorted cards use Thunderbird’s **Group by Sort** with the same standalone, collapsible headings in every folder. The add-on sets this default the first time it displays a folder sorted by date. Later changes in Thunderbird’s sort menu are saved for that folder.
 - Under **Settings → Appearance**, two-line cards show sender, time and subject. Three-line cards add a body excerpt. A blue rail marks unread mail.
@@ -68,7 +69,7 @@ Thunderbird’s **full access** prompt comes from the bundled Experiment. It att
 
 From a checkout or an extracted source ZIP, run `python3 build.py` to create the installable XPI in `dist/`. Run `node --test tests/review.test.cjs` for the regression tests. Both commands work offline using the standard libraries supplied with Python and Node.js. To reproduce a published XPI, check out its matching release tag. To make a source ZIP that someone else can build and test, run `python3 build.py --source`.
 
-The add-on targets Thunderbird 161.x because its native styling and virtualized message list depend on that version’s UI. The 23 sender scenarios were opened as local messages on Thunderbird 161.0. Checks covered same-domain aliases and delegates, misleading display names, lookalike and private-hosting domains, UTF-8 and MIME-encoded addresses, unreadable entries and conflicting authentication claims. [Sender scenarios](tests/sender-scenarios.json) · [Regression tests](tests/review.test.cjs)
+On Thunderbird 163.0b2, a disposable profile with three local messages verified that all three body previews appeared, the toolbar filter narrowed the list to the matching message, Escape restored all three, and removing the extension removed its search field, previews and font marker. Its native styling and virtualized message list depend on Thunderbird’s UI. The toolbar filter was tested on 161.0 and 162.0 with typing, Enter, Escape, tab switching, pinned searches, the Unread filter and disabling the extension. The 23 sender scenarios were opened as local messages on Thunderbird 161.0. Checks covered same-domain aliases and delegates, misleading display names, lookalike and private-hosting domains, UTF-8 and MIME-encoded addresses, unreadable entries and conflicting authentication claims. [Sender scenarios](tests/sender-scenarios.json) · [Regression tests](tests/review.test.cjs)
 
 Tested in a separate German profile on Flathub Thunderbird 161.0 at 175% scaling. A 12,036-message sample inbox covered grouped scrolling, collapsing and expanding dates, keyboard navigation, two- and three-line cards, and dragging both pane dividers. Sender tests covered multiple authors, a changed reply address, forwarding, duplicate headers, reported DMARC failures, and rapid message switches. The font update was tested from 0.1.2 with no saved choice and from 0.1.3 with Noto Sans selected. Checks covered switching all three fonts in the mail UI, live changes in the full-header viewer, the dark-reader switch, two-line cards and loading all four bundled Heros faces in the reader.
 

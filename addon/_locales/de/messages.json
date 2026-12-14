@@ -2,6 +2,7 @@
   "extensionName": { "message": "Outlook Classic Style" },
   "extensionDescription": { "message": "Ein Posteingang im Stil von Outlook Classic mit kompakten Datumsgruppen, Textvorschau, Absenderprüfung und vollständigen Nachrichtenköpfen." },
   "pageLanguage": { "message": "de" },
+  "filterCurrentView": { "message": "Diese Nachrichtenliste filtern" },
   "outlookFont": { "message": "Outlook (Segoe UI / Selawik)" },
   "notoFont": { "message": "Noto Sans" },
   "mailFont": { "message": "Schriftart der E-Mail-Ansicht" },

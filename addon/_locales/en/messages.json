@@ -2,6 +2,7 @@
   "extensionName": { "message": "Outlook Classic Style" },
   "extensionDescription": { "message": "An Outlook Classic-inspired inbox with compact date groups, message excerpts, sender checks and a full header viewer." },
   "pageLanguage": { "message": "en" },
+  "filterCurrentView": { "message": "Filter this message list" },
   "outlookFont": { "message": "Outlook (Segoe UI / Selawik)" },
   "notoFont": { "message": "Noto Sans" },
   "mailFont": { "message": "Mail interface font" },

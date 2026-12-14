@@ -489,6 +489,94 @@ function addSheet(win, uri) {
   return () => utils.removeSheetUsingURIString(uri, utils.AUTHOR_SHEET);
 }
 
+function attachFolderSearch(win, extension) {
+  const doc = win.document;
+  const tabmail = doc.getElementById("tabmail");
+  const toolbar = doc.getElementById("unifiedToolbar");
+  const field = doc.createElementNS("http://www.w3.org/1999/xhtml", "input");
+  field.id = "classic-folder-search";
+  field.type = "search";
+  field.placeholder = extension.localizeMessage("filterCurrentView");
+  field.setAttribute("aria-label", field.placeholder);
+
+  let pane;
+  let paneListeners;
+  const nativeField = () => pane?.document.getElementById("qfb-qs-textbox");
+  function reflectText() {
+    field.value = pane?.quickFilterBar?.filterer.visible ? nativeField()?.value ?? "" : "";
+  }
+  function refresh() {
+    const about3Pane = tabmail.currentAbout3Pane;
+    const current = about3Pane?.document.documentURI === "about:3pane" ? about3Pane : null;
+    if (pane !== current) {
+      paneListeners?.abort();
+      pane = current;
+      if (pane) {
+        paneListeners = new win.AbortController();
+        const options = { signal: paneListeners.signal, capture: true };
+        pane.addEventListener("folderURIChanged", refresh, options);
+        pane.addEventListener("qfbtoggle", reflectText, options);
+        pane.addEventListener("autocomplete", event => {
+          if (event.target === nativeField()) reflectText();
+        }, options);
+      }
+    }
+    const globalSearch = toolbar.querySelector("#unifiedToolbarContent global-search-bar");
+    if (globalSearch && pane?.gViewWrapper?.search && nativeField()?.shadowRoot) {
+      if (field.nextElementSibling !== globalSearch) globalSearch.before(field);
+      reflectText();
+    } else {
+      field.remove();
+    }
+  }
+
+  function applyText() {
+    const value = field.value;
+    const bar = pane.quickFilterBar;
+    if (!bar.filterer.visible) bar._showFilterBar(true, true); // Keep keyboard focus here.
+    // Let Thunderbird debounce the search and use its selected text predicates.
+    if (nativeField().overrideSearchTerm(value)) {
+      // Opening the bar can finish a previous view refresh before the debounce.
+      // Keep that refresh from reflecting an empty filter back into both fields.
+      bar.filterer.filterValues.text.text = value || null;
+    }
+    field.value = value;
+  }
+  field.addEventListener("input", applyText);
+  field.addEventListener("keydown", event => {
+    if (event.key === "Escape" && field.value) {
+      field.value = "";
+      applyText();
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  });
+  const listeners = new win.AbortController();
+  const options = { signal: listeners.signal, capture: true };
+  doc.getElementById("key_quickSearchFocus").addEventListener("command", event => {
+    if (field.getClientRects().length && !tabmail.globalOverlay) {
+      event.stopImmediatePropagation();
+      event.preventDefault();
+      field.focus();
+      field.select();
+    }
+  }, options);
+  tabmail.tabContainer.addEventListener("TabSelect", refresh, options);
+  win.addEventListener("DOMContentLoaded", event => {
+    if (event.target.documentURI === "about:3pane") refresh();
+  }, options);
+  // Toolbar customization can replace the search widget while a folder is open.
+  const toolbarObserver = new win.MutationObserver(refresh);
+  toolbarObserver.observe(toolbar, { childList: true, subtree: true });
+  refresh();
+  return () => {
+    toolbarObserver.disconnect();
+    listeners.abort();
+    paneListeners?.abort();
+    field.remove();
+  };
+}
+
 function attachReader(win, extension, request) {
   const doc = win.document;
   const header = doc.getElementById("messageHeader");
@@ -784,7 +872,10 @@ this.classicMail = class extends ExtensionCommon.ExtensionAPI {
       win.addEventListener("unload", detach, { once: true });
       cleanup.push(() => win.removeEventListener("unload", detach));
       if (url === MAIN || url === MESSAGE_WINDOW) {
-        if (url === MAIN) cleanup.push(addSheet(win, asset("window.css")));
+        if (url === MAIN) {
+          cleanup.push(addSheet(win, asset("window.css")));
+          cleanup.push(attachFolderSearch(win, extension));
+        }
         const loaded = event => {
           const child = event.target;
           if (child?.defaultView && child !== doc) attach(child.defaultView);

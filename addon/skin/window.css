@@ -1,5 +1,15 @@
 @import url("fonts/ui.css");
 
+#classic-folder-search {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 3px 8px;
+  font: inherit;
+  -moz-window-dragging: no-drag;
+}
+#classic-folder-search + global-search-bar { display: none; }
+
 @media not (forced-colors) {
   :root:has(#mailButton.current) {
     color-scheme: dark;

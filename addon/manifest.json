@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "default_locale": "en",
   "name": "__MSG_extensionName__",
-  "version": "0.1.11",
+  "version": "0.1.13",
   "description": "__MSG_extensionDescription__",
   "author": "Classic Mail",
   "icons": { "48": "skin/icons/classic-mail.svg", "96": "skin/icons/classic-mail.svg" },
@@ -10,7 +10,7 @@
     "gecko": {
       "id": "classic-mail@outlook4thunderbird.local",
       "strict_min_version": "161.0",
-      "strict_max_version": "161.*"
+      "strict_max_version": "163.*"
     }
   },
   "permissions": ["messagesRead", "scripting"],
